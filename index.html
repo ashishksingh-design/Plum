@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UI/UX portfolio case study: Plum POS website redesign concept.">
+<title>Plum POS — UI/UX Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Anton&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#92278F;--plum-d:#5E1A5C;--violet:#6B35B8;--grad:linear-gradient(90deg,#6B35B8 0%,#9C2C9B 100%);
+  --green:#8CC541;--ink:#010002;--text:#2A2530;--muted:#6C6872;--line:#ECE6EC;--warm:#F4F2F1;--lav:#EFDEEF;--lav2:#F8F1F8;
+  --r:22px;--shadow:0 24px 60px rgba(60,20,60,.12);
+  --serif:"DM Serif Display",Georgia,serif;--sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img{max-width:100%}button{font:inherit;cursor:pointer}
+.wrap{width:min(1200px,calc(100% - 48px));margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;color:var(--ink)}
+h1{font-size:clamp(3rem,7.6vw,6.6rem)}h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}h3{font-size:1.5rem}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--plum)}
+p{margin:0;color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--plum)}
+.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;background:var(--grad);color:#fff;font:600 .92rem var(--sans);border:0;transition:.25s;box-shadow:0 10px 24px rgba(146,39,143,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(146,39,143,.38)}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.lime{background:var(--green);color:var(--ink);box-shadow:none}
+.btn .arr{transition:.25s}.btn:hover .arr{transform:translateX(4px)}
+
+/* nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.3s}
+.nav.scrolled{border-color:var(--line)}
+.nav .wrap{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center}.brand img{height:38px;width:auto;display:block}
+.links{display:flex;gap:28px;font-size:.9rem;font-weight:500;color:#5d5864}
+.links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--plum);transition:.3s}
+.links a:hover:after,.links a.on:after{width:100%}.links a.on{color:var(--plum)}
+.nav .btn{padding:11px 20px;font-size:.84rem}
+
+/* hero */
+.hero{position:relative;padding:70px 0 0;background:linear-gradient(180deg,#fff 0%,var(--lav2) 100%);overflow:hidden}
+.hero .ghost{position:absolute;right:-40px;top:20px;font:400 clamp(10rem,26vw,24rem)/1 "Anton",sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#EDE3F7 0%,rgba(255,255,255,0) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+.hero-top{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.plumchip{display:inline-flex;align-items:center;gap:12px;padding:7px 16px 7px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.8rem;font-weight:500;color:var(--muted);margin-bottom:26px;box-shadow:0 6px 18px rgba(60,20,60,.06)}
+.plumchip .lg{background:var(--grad);border-radius:99px;padding:5px 12px;display:flex;color:#fff}.plumchip svg{height:18px;width:auto}
+.hero-side p{font-size:1.12rem;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;margin-top:56px;border-radius:32px 32px 0 0;overflow:hidden;height:min(560px,52vw);min-height:340px}
+.stage img.bg{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;transform:scale(1.04);transition:transform 1.2s}
+.stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,26,92,.0) 40%,rgba(94,26,92,.15))}
+.float{position:absolute;z-index:2;background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(40,10,40,.22);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.ticket{left:5%;top:16%;width:250px;padding:18px}
+.ticket .t{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--muted)}
+.ticket .t b{background:var(--plum);color:#fff;padding:3px 10px;border-radius:6px;font-size:.72rem}
+.ticket ul{list-style:none;padding:0;margin:12px 0;font-size:.85rem}.ticket li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);color:var(--text)}
+.ticket .tot{display:flex;justify-content:space-between;font-weight:700;color:var(--ink)}
+.paid{left:24%;bottom:12%;padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:.9rem;animation-delay:-2s}
+.paid i{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal}
+.paid small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
+.rate{right:4%;top:12%;padding:14px 18px;background:var(--ink);color:#fff;animation-delay:-4s}
+.rate small{display:block;color:#bbb;font-size:.72rem}.rate b{font:400 1.7rem var(--serif)}.rate b em{color:var(--green);font-style:normal;font-family:var(--sans);font-size:.8rem;margin-left:6px}
+.meta{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;gap:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.meta div{flex:1;padding:18px 26px;border-right:1px solid var(--line)}.meta div:last-child{border:0}
+.meta small{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.meta strong{font-size:.95rem;color:var(--ink)}
+
+/* partners */
+.partners{background:#fff;padding:34px 0;border-bottom:1px solid var(--line)}
+.partners .wrap{display:flex;align-items:center;gap:40px}
+.partners p{color:var(--muted);font-size:.85rem;flex:0 0 230px;line-height:1.45}.partners p b{color:var(--ink);font-family:var(--serif);font-weight:400;font-size:1.3rem;display:block}
+.plogos{flex:1;display:flex;justify-content:space-between;align-items:center;gap:26px;flex-wrap:wrap}
+.plogos img{height:52px;width:auto;filter:grayscale(1);opacity:.75;transition:.3s}.plogos img:hover{filter:none;opacity:1;transform:scale(1.06)}
+
+/* sections */
+.section{padding:120px 0}.soft{background:var(--warm)}.lavbg{background:var(--lav2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:52px}
+.head h2{margin-top:16px;max-width:720px}.head>p{max-width:420px}
+.overview{display:grid;grid-template-columns:1fr 1.3fr;gap:80px}
+.lead{font-size:1.22rem;color:var(--text);line-height:1.6}
+.quoteline{font:italic 400 1.7rem/1.3 var(--serif);color:var(--plum);margin:30px 0;padding-left:20px;border-left:3px solid var(--green)}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.info{padding:20px 0;border-bottom:1px solid var(--line)}.info small{display:block;color:#958e99;text-transform:uppercase;letter-spacing:.1em;font-size:.7rem;margin-bottom:4px}.info strong{color:var(--ink);font-weight:600}
+.disclaimer{font-size:.84rem;margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--lav2);border:1px solid var(--lav);color:#6b3b69}
+
+/* problems */
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prob{background:#fff;border-radius:var(--r);padding:34px;position:relative;overflow:hidden;transition:.35s;border:1px solid var(--line)}
+.prob:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.prob .num{font:400 4.2rem/1 "Anton",sans-serif;background:linear-gradient(180deg,#E6D3EE,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+.prob h3{font-size:1.6rem}.prob p{margin-top:10px}
+.prob .tag{display:inline-block;margin-top:20px;font-size:.75rem;font-weight:600;color:var(--plum);background:var(--lav2);padding:6px 12px;border-radius:99px}
+.hmw{margin-top:24px;border-radius:30px;padding:64px;background:var(--grad);color:#fff;position:relative;overflow:hidden}
+.hmw:before{content:"”";position:absolute;right:40px;top:-40px;font:400 22rem/1 var(--serif);color:rgba(255,255,255,.12)}
+.hmw .eyebrow{color:#fff}.hmw .eyebrow:before{background:var(--green)}
+.hmw h3{color:#fff;font-size:clamp(1.8rem,3.4vw,3rem);line-height:1.15;max-width:880px;margin-top:18px}
+.hmw h3 em{color:#E7FFC9}.hmw p{color:#F0DCF0;margin-top:18px;max-width:640px}
+
+/* personas */
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.ptab{border:1px solid var(--line);background:#fff;padding:12px 20px;border-radius:99px;font-weight:500;font-size:.9rem;color:var(--muted);transition:.2s;display:flex;align-items:center;gap:10px}
+.ptab img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.ptab.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.persona{display:grid;grid-template-columns:1fr 1.1fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--shadow);min-height:440px}
+.persona .pic{position:relative}.persona .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.persona .pic span{position:absolute;left:20px;top:20px;background:var(--green);color:var(--ink);font-size:.75rem;font-weight:700;padding:7px 14px;border-radius:99px}
+.pbody{padding:46px}.pbody h3{font-size:2.3rem}
+.pq{font:italic 400 1.3rem/1.4 var(--serif);color:var(--plum);margin:14px 0 26px}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pcols h4{margin:0 0 10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.pcols ul{list-style:none;padding:0;margin:0}.pcols li{padding:8px 0 8px 24px;position:relative;border-bottom:1px solid var(--line);font-size:.93rem}
+.pcols li:before{content:"✓";position:absolute;left:0;color:var(--plum);font-weight:700}
+.pcols .pain li:before{content:"!";color:#d97706}
+.fade{animation:fadeIn .5s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}}
+
+/* device explorer */
+.explorer{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.devstage{position:relative;border-radius:32px;background:linear-gradient(160deg,#fff 0%,var(--lav) 100%);height:560px;overflow:hidden;display:grid;place-items:center}
+.devstage .word{position:absolute;inset:auto 0 auto 0;top:20px;text-align:center;font:400 clamp(7rem,16vw,15rem)/1 "Anton",sans-serif;background:linear-gradient(180deg,#E4D3F2,rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.devstage img{position:relative;width:78%;max-height:92%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(60,20,60,.25));transition:opacity .4s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.devstage img.out{opacity:0;transform:translateY(30px) scale(.96)}
+.devtabs{display:grid;gap:10px}
+.devtab{display:flex;align-items:center;gap:16px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;transition:.25s;position:relative;overflow:hidden}
+.devtab .k{font:400 1.6rem "Anton",sans-serif;color:#d8c4e2;width:36px}
+.devtab b{display:block;color:var(--ink);font-weight:600}.devtab small{color:var(--muted);font-size:.85rem}
+.devtab:hover{border-color:#d9bdd8}
+.devtab.on{background:var(--ink);border-color:var(--ink)}.devtab.on b{color:#fff}.devtab.on small{color:#bfb5c3}.devtab.on .k{color:var(--green)}
+.devtab .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--green)}
+.devtab.on .bar{animation:fill 6s linear forwards}@keyframes fill{to{width:100%}}
+.devinfo{margin-top:20px;padding:24px;border-radius:18px;background:var(--lav2)}
+.devinfo h3{font-size:1.7rem}.devinfo p{margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:#fff;border:1px solid var(--lav);font-size:.78rem;font-weight:500;padding:6px 12px;border-radius:99px;color:var(--plum-d)}
+
+/* segments */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:16px}
+.seg{position:relative;border-radius:22px;overflow:hidden;color:#fff;isolation:isolate}
+.seg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.seg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(30,5,30,.85));z-index:-1;transition:.4s}
+.seg:hover img{transform:scale(1.07)}.seg:hover:after{background:linear-gradient(180deg,rgba(146,39,143,.25) 0%,rgba(60,10,60,.92))}
+.seg .in{position:absolute;left:22px;right:22px;bottom:20px}
+.seg h3{color:#fff;font-size:1.7rem}
+.seg p{color:#f1e1f0;font-size:.88rem;max-height:0;overflow:hidden;opacity:0;transition:.45s}
+.seg:hover p{max-height:80px;opacity:1;margin-top:6px}
+.seg .arrow{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;transition:.3s}
+.seg:hover .arrow{background:var(--green);color:var(--ink);transform:rotate(-45deg)}
+.s1{grid-column:span 2;grid-row:span 2}.s4,.s5,.s6{grid-column:span 2}
+
+/* IA journey */
+.journey{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;margin-bottom:24px}
+.jstep{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.25s;position:relative}
+.jstep:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--lav);color:var(--plum);display:grid;place-items:center;font-size:.75rem;z-index:1}
+.jstep small{font:400 1.2rem "Anton",sans-serif;color:#d8c4e2}.jstep b{display:block;color:var(--ink);margin:4px 0 2px}.jstep span{font-size:.82rem;color:var(--muted)}
+.jstep:hover,.jstep.on{border-color:var(--plum);transform:translateY(-3px);box-shadow:0 12px 30px rgba(146,39,143,.15)}
+.jstep.on{background:var(--plum)}.jstep.on b{color:#fff}.jstep.on span{color:#f3dcf2}.jstep.on small{color:var(--green)}
+.jdetail{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:#fff;border-radius:24px;padding:34px;border:1px solid var(--line)}
+.jdetail h3{font-size:2rem}.jdetail p{margin-top:10px}
+.jdetail ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.jdetail li{background:var(--lav2);border-radius:12px;padding:13px 16px;font-size:.92rem;display:flex;gap:10px;align-items:center;color:var(--text)}
+.jdetail li i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:var(--plum);flex:none}
+.sitemap{margin-top:24px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sitemap div{background:#fff;border:1px dashed #dcc8db;border-radius:14px;padding:14px;font-size:.8rem;color:var(--muted)}.sitemap b{display:block;color:var(--ink);font-size:.9rem}
+
+/* design system */
+.ds{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card .label{display:block;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.c-pal{grid-column:span 7}.c-type{grid-column:span 5}.c-ui{grid-column:span 12}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{padding:0;background:none;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;transition:.25s}
+.sw:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.sw i{display:block;height:104px;position:relative}
+.sw i:after{content:"Copy";position:absolute;right:10px;top:10px;font-size:.65rem;font-weight:600;background:rgba(255,255,255,.92);color:var(--ink);padding:4px 8px;border-radius:99px;opacity:0;transition:.2s}
+.sw:hover i:after{opacity:1}.sw.copied i:after{content:"Copied ✓";opacity:1}
+.sw div{padding:11px 12px;font-size:.78rem;color:var(--muted)}.sw b{display:block;color:var(--ink);font-size:.85rem}
+.aa{font:400 6rem/1 var(--serif);color:var(--ink)}.aa em{color:var(--plum)}
+.trow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-size:.9rem}
+.uikit{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.pill{padding:7px 14px;border-radius:99px;font-size:.78rem;font-weight:600}
+.pill.p{background:var(--lav);color:var(--plum-d)}.pill.g{background:#EAF6DA;color:#4D7A17}.pill.d{background:var(--ink);color:#fff}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}.qty span{padding:10px 14px;font-weight:600}.qty span:nth-child(2){border-inline:1px solid var(--line)}
+.menuitem{display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:240px}
+.menuitem b{color:var(--ink)}.menuitem small{display:block;color:var(--muted);font-size:.75rem}.menuitem em{font-style:normal;font-weight:700;color:var(--plum)}
+
+/* proof */
+.proof{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}
+.case{position:relative;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.35s;display:flex;flex-direction:column}
+.case:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.case .im{position:relative;aspect-ratio:16/10;overflow:hidden}.case .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s}
+.case:hover .im img{transform:scale(1.05)}
+.case .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--plum);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.case .body{padding:22px;display:flex;align-items:center;gap:14px}
+.case .body img{width:56px;height:56px;object-fit:contain;border-radius:12px;background:var(--warm);padding:6px}
+.case .body b{display:block;color:var(--ink)}.case .body span{font-size:.85rem;color:var(--muted)}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--line);position:relative;overflow:hidden;transition:.3s}
+.step:hover{background:var(--ink)}.step:hover h3{color:#fff}.step:hover p{color:#c9c0cc}
+.step .k{font:400 3rem/1 "Anton",sans-serif;color:var(--lav);display:block;margin-bottom:22px;transition:.3s}
+.step:hover .k{color:var(--green)}.step h3{transition:.3s}.step p{margin-top:8px;font-size:.94rem;transition:.3s}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.metric{border-radius:22px;padding:30px;background:var(--lav2);border:1px solid var(--lav)}
+.metric b{font:400 1.8rem var(--serif);color:var(--plum);display:block;margin-bottom:8px}
+.metric .how{margin-top:16px;padding-top:14px;border-top:1px dashed #dcc8db;font-size:.84rem;color:var(--text)}
+
+/* closing */
+.closing{position:relative;border-radius:34px;overflow:hidden;background:var(--grad);color:#fff;display:grid;grid-template-columns:1.1fr .9fr;align-items:stretch;min-height:440px}
+.closing .txt{padding:64px}
+.closing h2{color:#fff}.closing h2 em{color:#E7FFC9}
+.closing p{color:#f1dcf0;margin:18px 0 0;max-width:480px}
+.closing .eyebrow{color:#fff}
+.closing .ph{position:relative}.closing .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+.footer{padding:36px 0 48px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.88rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:980px){
+  .links{display:none}.hero-top,.overview,.explorer,.persona,.closing,.jdetail{grid-template-columns:1fr}
+  .stage{height:460px}.ticket{width:210px;padding:14px}.paid{left:auto;right:5%;bottom:22%}
+  .partners .wrap{flex-direction:column;align-items:flex-start;gap:22px}.partners p{flex:none}
+  .problems,.metrics{grid-template-columns:1fr}.hmw{padding:40px}
+  .head{display:block}.head>p{margin-top:16px}.section{padding:84px 0}
+  .persona .pic{height:320px}.devstage{height:440px}
+  .bento{grid-template-columns:repeat(2,1fr)}.s1{grid-column:span 2;grid-row:span 1}.s4{grid-column:span 2}.s5,.s6{grid-column:span 1}
+  .journey{grid-template-columns:repeat(2,1fr)}.jstep:not(:last-child):after{display:none}.journey .jstep:last-child{grid-column:span 2}
+  .sitemap{grid-template-columns:repeat(3,1fr)}
+  .c-pal,.c-type{grid-column:span 12}.proof{grid-template-columns:1fr 1fr}.proof .case:first-child{grid-column:span 2}
+  .process{grid-template-columns:repeat(2,1fr)}.closing .ph{height:300px;order:-1}.closing .ph img{mask-image:linear-gradient(180deg,#000 60%,transparent)}
+}
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}body{font-size:16px}
+  .hero{padding-top:44px}.stage{height:520px;border-radius:24px 24px 0 0}.stage img.bg{object-position:72% center}
+  .ticket{left:4%;top:5%}.rate{right:4%;top:auto;bottom:150px}.paid{display:none}
+  .meta{flex-wrap:wrap}.meta div{flex:1 1 50%;padding:12px 16px}.meta div:last-child{flex-basis:100%;border-top:1px solid var(--line)}
+  .plogos img{height:34px}.pbody{padding:26px}.pcols,.info-grid,.jdetail{grid-template-columns:1fr}
+  .devstage{height:340px}.bento{grid-template-columns:1fr;grid-auto-rows:220px}.s1,.s4,.s5,.s6{grid-column:span 1}
+  .seg p{max-height:none;opacity:1;margin-top:4px}
+  .journey{grid-template-columns:1fr}.journey .jstep:last-child{grid-column:auto}.sitemap{grid-template-columns:1fr 1fr}
+  .palette{grid-template-columns:1fr 1fr}.proof,.process{grid-template-columns:1fr}.proof .case:first-child{grid-column:auto}
+  .closing .txt{padding:34px 26px}.footer{display:block}.jdetail{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Plum POS — back to top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjEuNzI3IiBoZWlnaHQ9IjI5NS4xMzMiIHZpZXdCb3g9IjAgMCA5NjEuNzI3IDI5NS4xMzMiPgogIDxnIGlkPSJHcm91cF84OTE2MSIgZGF0YS1uYW1lPSJHcm91cCA4OTE2MSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI4NC4xNDYgLTY3MS41MTUpIj4KICAgIDxnIGlkPSJHcm91cF83MTg1MiIgZGF0YS1uYW1lPSJHcm91cCA3MTg1MiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjg0LjE0NyA2NzEuNTE1KSI+CiAgICAgIDxwYXRoIGlkPSJQYXRoXzE0NjciIGRhdGEtbmFtZT0iUGF0aCAxNDY3IiBkPSJNMjMwLjQsMTcuNjQ3Yy01LjIwNS40NjMtOS40ODUtMS41LTEzLjUzNC4xMTYtLjM0NywyLjg5MiwyLjg5MiwxLjg1MSwzLjQ3LDMuN0EyMDIuOSwyMDIuOSwwLDAsMSwyMDAuOSwzMS4xODFjLTEzLjMsNS45LTI0Ljk4NSwxNC40NTktMzYuNjY4LDIzLjAxOS0xMC40MSw3LjYzNC0yMS45NzcsMTIuMzc3LTM1LjQsOS43MTYtMTAuODczLTIuMi0xNS4wMzctOC45MDctMTEuNjgzLTE5LjQzM0MxMjEuMiwzMS43NTksMTMwLjEwOCwyMi45NjgsMTQxLjkwNywxNy4zQTEyMi4zODIsMTIyLjM4MiwwLDAsMSwxOTAuNiw0LjgwOGM1LjIwNS0uMjMxLDEwLjE3OS4xMTYsMTQuNjksMy41ODYsNC4xNjQsMy4xMjMsOS44MzIsMy4xMjMsMTQuODA2LDQuNCwzLjM1NC44MSw2LjgyNSwxLjM4OCwxMC4xNzksNC45NzRaIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMC40MjQgLTQuNzUxKSIgZmlsbD0iIzhjYzU0MSIvPgogICAgICA8cGF0aCBpZD0iUGF0aF8xNDY4IiBkYXRhLW5hbWU9IlBhdGggMTQ2OCIgZD0iTTI2MS4xNzUsMTM4LjYxYy00LjE2NC0xMi4xNDUtOS40ODUtMjQuNjM4LTIyLjIwOS0zMS4yMzEtLjIzMS0uMTE2LS4yMzEtLjgxLS4zNDctMS4yNzIsMi4wODItLjkyNSw0LjA0OCwxLjUsNi4wMTUsMC0xLjYxOS00Ljk3NC03LjE3Mi0zLjctMTAuMjk1LTYuNTkzLTguMzI4LTcuODY2LTE1LjYxNi0xNi43NzItMjcuNTMtMjAuOTM2LTkuNDg1LTMuMzU0LTE4LjI3Ni04LjY3NS0yOC4yMjQtMTEuMzM2YTE1LjEzMywxNS4xMzMsMCwwLDAtNi44MjUtLjIzMWMwLDIuNjYsMy4zNTQsMi42NiwzLjIzOSw1LjIwNS0yLjY2LS4zNDctNS4yMDUtLjgxLTcuNzUtLjkyNS0yLjA4Mi0uMTE2LTMuODE3LDEuNzM1LTIuNTQ1LDMuMDA3YTQyLjkzLDQyLjkzLDAsMCwxLDguNjc1LDExLjIyYy4xMTYuMjMxLDEuMDQxLjIzMSwxLjYxOS4yMzEsOC4yMTMuMTE2LDE0LjIyOCw1LjA5LDIwLjgyMSw4LjkwNy0uNDYzLjQ2My0uOTI1LjgxLTEuMzg4LDEuMjcyLTIuNzc2LTEuMjcyLTUuNTUyLTIuNTQ1LTguMzI4LTMuNy0yLjA4Mi0xLjE1Ny00LjA0OC0yLjMxMy03Ljk4MS0xLjYxOSwzLjAwNywxLjI3Miw0Ljg1OCwxLjk2Niw2LjcwOSwyLjY2MSwxLjczNSwxLjA0MSwxLjg1MSwzLjIzOSwzLjAwNyw0LjUxMSwyLjMxMywyLjQyOSwzLjM1NCw0LjUxMSwxLjUsOC4yMTMtMS45NjYsMy45MzMuNjk0LDYuODI1LDUuNDM3LDcuNCwxLjI3Mi4xMTYsMS44NTEsMS4xNTcsMi40MjksMi4wODIuMzQ3LjQ2My40NjMuOTI1LS4yMzEsMS4xNTctNi4zNjIsMi43NzYtMS43MzUsNi41OTMtLjkyNSw5Ljk0OC41NzgsMi4yLDMuNDcsMy41ODYsMi42Niw3LjA1Ni0xLjczNS0xLjk2Ni0yLjg5Mi0zLjU4Ni00LjI4LTUuMDktNy43NS03Ljg2Ni02LjI0NiwxLjczNS00LjA0OCw3LjUxOSwyLjU0NSw2LjU5MywyLjIsMTMuODgxLDEuMDQxLDIwLjcwNUMxODksMTcxLDE4Mi41MTksMTg0LjY0NywxNzEuOTkzLDE5NC41OTRzLTI1LjIxNiwxNS42MTYtMzkuNDQ0LDEzLjg4MWMtMTQuMzQzLTEuNzM1LTI3Ljc2MS0xMS4zMzYtMzIuNjE5LTI0Ljg2OS0yLjU0NS02Ljk0LTIuNzc2LTE0LjU3NS0yLjA4Mi0yMS45NzdhODUuMiw4NS4yLDAsMCwxLDYuODI1LTI1LjY3OWMzLjU4Ni04LjEsOS4zNjktMTQuMTEyLDEzLjQxOC0yMS42Myw0LjA0OC03LjYzNCw0LjUxMS0xNy4yMzUsNy41MTktMjUuMjE2LDEuNjE5LTQuMjgsMS44NTEtOS4wMjIsMS44NTEtMTMuNjQ5LDAtMTMuNTMzLTYuMjQ2LTIzLjQ4MS0xNy4xMTktMjYuMTQyLTEwLjUyNi0yLjY2LTI3LjY0NS02Ljk0LTM3Ljk0LTIuNzc2LTguOTA3LDMuNTg2LTE4LjM5MiwxMy4wNzEtMjUuNzk1LDE5LjMxN3MtMTcsMTYuMzEtMjIuMzI0LDI2LjgzNkExNDQuMTUzLDE0NC4xNTMsMCwwLDAsNy4xNjIsMTczLjU0MmM0Ljg1OCw2MC44NDMsNDkuMzkxLDEwOC43MzEsMTEwLjExOSwxMTguMSwyLjc3Ni40NjMsNS45LS4yMzEsOC4zMjgsMS45NjZoMjEuMTY4YzUuNDM3LTIuNTQ1LDExLjQ1MS0yLjIsMTcuMTE5LTMuMjM5LDQ4LjM1LTguOTA3LDc5LjctMzguMTcxLDk2LjU4NS04Mi44MmExMDAuNTM2LDEwMC41MzYsMCwwLDAsLjgxLTY4LjU5M1oiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02LjcwNyAxLjUyNCkiIGZpbGw9IiM5MjI4OGUiLz4KICAgIDwvZz4KICAgIDxwYXRoIGlkPSJQYXRoXzk3MjgyIiBkYXRhLW5hbWU9IlBhdGggOTcyODIiIGQ9Ik0xMi4xLDEzOC4yM2gzNFY5NC41MTlMNDQuOTUxLDcxLjA5MmMxMS4xNDIsOS43MTQsMjMuNDI3LDE1LjQyNywzNiwxNS40MjcsMzEuMTQxLDAsNTkuNzEtMjcuNzEyLDU5LjcxLTc1LjcwOSwwLTQzLjQyNS0yMC4yODQtNzEuNzA5LTU1LjEzOS03MS43MDktMTUuNDI3LDAtMzAuMjgzLDguMjg1LTQyLjI4MywxOC4yODRoLS44NTdMMzkuODA4LTU3LjQ3SDEyLjFaTTczLjUyLDU4LjUyMmMtOCwwLTE3LjcxMy0yLjg1Ny0yNy40MjctMTEuMTQyVi0xNy40NzNjMTAuNTcxLTEwLjU3MSwyMC0xNS40MjcsMzAtMTUuNDI3LDIwLjg1NiwwLDMwLDE2LjI4NSwzMCw0NEMxMDYuMDg5LDQyLjUyMyw5MS44LDU4LjUyMiw3My41Miw1OC41MjJabTEzMC41NjIsMjhjOCwwLDEzLjcxMy0xLjE0MywxNy43MTMtMy4xNDNsLTQtMjQuODU1YTE3LjYyNywxNy42MjcsMCwwLDEtNS4xNDIuNTcxYy0zLjQyOCwwLTcuMTQyLTIuODU3LTcuMTQyLTExLjE0MlYtMTE4LjYwOGgtMzRWNDYuMjM3QzE3MS41MTMsNzEuMDkyLDE4MC4zNjksODYuNTIsMjA0LjA4Miw4Ni41MlptODQuODUxLDBjMTkuNDI3LDAsMzIuODU1LTkuNDI4LDQ1LjE0LTI0aC44NTdsMi41NzEsMjAuNTdoMjcuNzEyVi01Ny40N0gzMzEuNVYzOC41MjNjLTEwLjI4NSwxMy40MjgtMTguMjg0LDE5LjE0MS0zMC41NjksMTkuMTQxLTE0Ljg1NiwwLTIxLjQyNy04LjU3MS0yMS40MjctMzEuNDI2Vi01Ny40N0gyNDUuNzkzVjMwLjUyNEMyNDUuNzkzLDY1Ljk1LDI1OC45MzUsODYuNTIsMjg4LjkzMiw4Ni41MlptMTE1LjcwNi0zLjQyOGgzNFYtMTQuNjE2YzEwLjU3MS0xMS43MTMsMjAuMjg0LTE3LjE0MiwyOC44NTUtMTcuMTQyLDE0LjI4NSwwLDIxLjE0MSw4LjI4NSwyMS4xNDEsMzEuMTQxVjgzLjA5MWgzMy43MTJWLTE0LjYxNmMxMC41NzEtMTEuNzEzLDIwLjI4NC0xNy4xNDIsMjguODU1LTE3LjE0MiwxNC41NywwLDIxLjE0MSw4LjI4NSwyMS4xNDEsMzEuMTQxVjgzLjA5MWgzNFYtNC45YzAtMzUuNDI2LTEzLjcxMy01Ni00My40MjUtNTYtMTgsMC0zMS43MTIsMTAuODU2LTQ1LjEzOSwyNS4xNDFDNTExLjItNTEuNDcsNDk5LjQ4OC02MC45LDQ3OC45MTgtNjAuOWMtMTcuNzEzLDAtMzEuMTQxLDEwLjI4NS00My4xNCwyMi41N2gtLjg1N0w0MzIuMzUtNTcuNDdINDA0LjYzOFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYzOS41MzUgODA3Ljc5NSkiIGZpbGw9IiMwMTAxMDEiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Plum"></a>
+  <nav class="links" aria-label="Main navigation"><a href="#overview">Overview</a><a href="#research">Research</a><a href="#strategy">Strategy</a><a href="#design">Design</a><a href="#outcomes">Outcomes</a></nav>
+</div></header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="ghost" aria-hidden="true">POS</div>
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="plumchip rv"><span class="lg"><svg aria-label="Plum" role="img" class="plum_logo_big" xmlns="http://www.w3.org/2000/svg" width="192.259" height="59" viewBox="0 0 192.259 59"><g id="Group_23" data-name="Group 23" transform="translate(-284.147 -671.515)"><g id="Group_71852" data-name="Group 71852" transform="translate(284.147 671.515)"><path id="Path_1467" data-name="Path 1467" d="M138.886,7.329c-1.041.092-1.9-.3-2.705.023-.069.578.578.37.694.74a40.562,40.562,0,0,1-3.885,1.942,40.223,40.223,0,0,0-7.33,4.6,8.774,8.774,0,0,1-7.076,1.942c-2.174-.439-3.006-1.781-2.335-3.885A8.986,8.986,0,0,1,121.2,7.26a24.465,24.465,0,0,1,9.735-2.5,4.193,4.193,0,0,1,2.937.717,8,8,0,0,0,2.96.879,3.5,3.5,0,0,1,2.035.994Z" transform="translate(-90.744 -4.751)" fill="currentColor"/><path id="Path_1468" data-name="Path 1468" d="M57.578,63.55c-.832-2.428-1.9-4.925-4.44-6.243-.046-.023-.046-.162-.069-.254.416-.185.809.3,1.2,0-.324-.994-1.434-.74-2.058-1.318-1.665-1.572-3.122-3.353-5.5-4.185-1.9-.671-3.654-1.734-5.642-2.266a3.025,3.025,0,0,0-1.364-.046c0,.532.671.532.647,1.041-.532-.069-1.041-.162-1.549-.185-.416-.023-.763.347-.509.6a8.582,8.582,0,0,1,1.734,2.243c.023.046.208.046.324.046,1.642.023,2.844,1.017,4.162,1.781-.092.092-.185.162-.277.254-.555-.254-1.11-.509-1.665-.74a2.074,2.074,0,0,0-1.6-.324c.6.254.971.393,1.341.532.347.208.37.647.6.9a1.234,1.234,0,0,1,.3,1.642c-.393.786.139,1.364,1.087,1.48.254.023.37.231.486.416.069.093.092.185-.046.231-1.272.555-.347,1.318-.185,1.989.116.439.694.717.532,1.411-.347-.393-.578-.717-.856-1.017-1.549-1.572-1.249.347-.809,1.5a7.862,7.862,0,0,1,.208,4.139,13.5,13.5,0,0,1-3.885,7.562,9.971,9.971,0,0,1-7.885,2.775,7.975,7.975,0,0,1-6.521-4.972,10.06,10.06,0,0,1-.416-4.394,17.032,17.032,0,0,1,1.364-5.133c.717-1.619,1.873-2.821,2.682-4.324.809-1.526.9-3.445,1.5-5.041a7.718,7.718,0,0,0,.37-2.729c0-2.705-1.249-4.694-3.422-5.226-2.1-.532-5.527-1.387-7.585-.555-1.781.717-3.677,2.613-5.157,3.862A18.85,18.85,0,0,0,10.22,54.37,28.818,28.818,0,0,0,6.8,70.534,25.719,25.719,0,0,0,28.812,94.143c.555.092,1.179-.046,1.665.393h4.232a13.361,13.361,0,0,1,3.422-.647c9.666-1.781,15.932-7.631,19.308-16.557A20.1,20.1,0,0,0,57.6,63.62Z" transform="translate(-6.707 -35.536)" fill="currentColor"/></g><path id="Path_97282" data-name="Path 97282" d="M12.1-67.263h6.8V-76l-.228-4.683a11.1,11.1,0,0,0,7.2,3.084c6.225,0,11.937-5.54,11.937-15.135,0-8.681-4.055-14.335-11.023-14.335-3.084,0-6.054,1.656-8.453,3.655H18.15l-.514-2.97H12.1ZM24.375-83.2a8.459,8.459,0,0,1-5.483-2.227V-98.39c2.113-2.113,4-3.084,6-3.084,4.169,0,6,3.255,6,8.8C30.886-86.4,28.031-83.2,24.375-83.2Zm26.1,5.6a8.007,8.007,0,0,0,3.541-.628l-.8-4.969a3.524,3.524,0,0,1-1.028.114c-.685,0-1.428-.571-1.428-2.227v-33.3h-6.8v32.954C43.965-80.685,45.736-77.6,50.476-77.6Zm16.963,0c3.884,0,6.568-1.885,9.024-4.8h.171l.514,4.112h5.54v-28.1H75.948V-87.2c-2.056,2.684-3.655,3.827-6.111,3.827-2.97,0-4.283-1.713-4.283-6.282v-16.734H58.814v17.591C58.814-81.713,61.442-77.6,67.439-77.6Zm23.131-.685h6.8V-97.819c2.113-2.342,4.055-3.427,5.768-3.427,2.856,0,4.226,1.656,4.226,6.225v16.734H114.1V-97.819c2.113-2.342,4.055-3.427,5.768-3.427,2.913,0,4.226,1.656,4.226,6.225v16.734h6.8V-95.877c0-7.082-2.741-11.194-8.681-11.194-3.6,0-6.34,2.17-9.024,5.026-1.314-3.141-3.655-5.026-7.767-5.026-3.541,0-6.225,2.056-8.624,4.512h-.171l-.514-3.827h-5.54Z" transform="translate(345.515 793.655)" fill="currentColor"/></g></svg></span>UI/UX case study · Concept redesign</div>
+        <h1 class="rv d1">Making restaurant tech feel <em>simple.</em></h1>
+      </div>
+      <div class="hero-side rv d2">
+        <p>A website experience concept for Plum POS — helping restaurant owners understand an interconnected platform, find the right hardware and software, and talk to an expert with confidence.</p>
+        <div class="actions"><a class="btn" href="#design">Explore the case study <span class="arr">↓</span></a><a class="btn line" href="#strategy">Design approach</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage rv d2" id="stage">
+      <img class="bg" src="https://plumpos.com/assets/images/pages/plum-has-everything-1920-5992ff69e.webp" alt="Café owner smiling behind a counter with a Plum POS terminal">
+      <div class="float ticket"><div class="t">Order #49837 <b>TOGO</b></div><ul><li>Large Split Specialty<span>8.99</span></li><li>Hot Honey Pepper<span>2.50</span></li><li>Tax<span>1.92</span></li></ul><div class="tot">Total<span>$14.91</span></div></div>
+      <div class="float rate"><small>Design objective</small><b>Less complexity<em>✓</em></b></div>
+      <div class="float paid"><i>✓</i><div>Payment approved<small>Tap · 2.1s checkout</small></div></div>
+      <div class="meta"><div><small>My role</small><strong>UI/UX Designer</strong></div><div><small>Platform</small><strong>Responsive website</strong></div><div><small>Focus</small><strong>B2B SaaS · Conversion</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners"><div class="wrap">
+  <p><b>Trusted by brands</b>Partner logos as shown on plumpos.com</p>
+  <div class="plogos">
+    <img src="https://plumpos.com/assets/images/pages/DBC-logo-230-28f3ca446.webp" alt="DBC logo" loading="lazy">
+    <img src="https://plumpos.com/assets/images/pages/rusty-taco-logo-230-f3f94a300.webp" alt="Rusty Taco logo" loading="lazy">
+    <img src="https://plumpos.com/assets/images/pages/mooyah-logo-230-be23f54cd.webp" alt="MOOYAH logo" loading="lazy">
+    <img src="https://plumpos.com/assets/images/pages/cicis-pizza-logo-230-3ec727140.webp" alt="Cicis Pizza logo" loading="lazy">
+    <img src="https://plumpos.com/assets/images/pages/gattis-logo-230-df15e60ed.webp" alt="Gatti's logo" loading="lazy">
+    <img src="https://plumpos.com/assets/images/pages/velarde-logo-230-efe90b271.webp" alt="Velarde logo" loading="lazy">
+  </div>
+</div></section>
+
+<!-- OVERVIEW -->
+<section class="section wrap" id="overview">
+  <div class="overview">
+    <div class="rv"><span class="eyebrow">01 / Project overview</span><h2 style="margin-top:16px">A clearer front door to a <em>complex platform.</em></h2>
+      <p class="quoteline">“Plum POS that powers everyday restaurant operations.”</p><p style="font-size:.85rem">— Positioning line from plumpos.com</p></div>
+    <div class="rv d1">
+      <p class="lead">Restaurant operators evaluate several systems before choosing a point-of-sale partner. Plum offers terminals, kiosks, handhelds, kitchen displays, signage and an app marketplace — the website must make that ecosystem easy to understand without burying visitors in technical detail.</p>
+      <div class="info-grid" style="margin-top:30px">
+        <div class="info"><small>Client / brand</small><strong>Plum POS</strong></div><div class="info"><small>Project type</small><strong>Website redesign concept</strong></div>
+        <div class="info"><small>Deliverables</small><strong>UX strategy · UI direction · Prototype</strong></div><div class="info"><small>Tools</small><strong>Figma · FigJam</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section soft" id="research"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">02 / The problem</span><h2>Where can the experience <em>improve?</em></h2></div><p>Initial UX hypotheses to validate through a structured audit, competitor review and usability testing.</p></div>
+  <div class="problems">
+    <article class="prob rv"><div class="num">01</div><h3>Product complexity</h3><p>Visitors may struggle to work out which devices they need and how the tools work together.</p><span class="tag">Hypothesis · Discovery</span></article>
+    <article class="prob rv d1"><div class="num">02</div><h3>Information overload</h3><p>Dense feature descriptions make it harder to scan, compare and grasp the value quickly.</p><span class="tag">Hypothesis · Content</span></article>
+    <article class="prob rv d2"><div class="num">03</div><h3>Conversion friction</h3><p>The path from interest to “Speak with Our Expert” should feel obvious, reassuring and low-effort.</p><span class="tag">Hypothesis · Conversion</span></article>
+  </div>
+  <div class="hmw rv"><span class="eyebrow">Design question</span><h3>How might we turn a complex restaurant technology ecosystem into a <em>clear, confident</em> buying journey?</h3><p>Design principle: lead with the restaurant's operational need, then reveal the relevant product — never the other way round.</p></div>
+</div></section>
+
+<!-- PERSONAS -->
+<section class="section wrap">
+  <div class="head rv"><div><span class="eyebrow">03 / Audience</span><h2>Designing for the people <em>running restaurants.</em></h2></div><p>Working personas to guide content hierarchy and product discovery — not research-validated individuals. Tap a role to explore.</p></div>
+  <div class="ptabs rv" id="ptabs"></div>
+  <div class="persona rv" id="persona"></div>
+</section>
+
+<!-- DEVICE EXPLORER -->
+<section class="section lavbg"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Product ecosystem · interactive concept</span><h2>Show the platform, <em>not just the features.</em></h2></div><p>An explorable hardware lineup that borrows Plum's oversized lettering motif — one device at a time, with the job it does in the restaurant.</p></div>
+  <div class="explorer">
+    <div class="devstage rv"><div class="word" id="devword">POS</div><img id="devimg" src="https://plumpos.com/assets/images/pages/home_slider/POS-terminal-screen-showing-dashboard-and-order-management-799-c33f3949c.webp" alt=""></div>
+    <div class="rv d1"><div class="devtabs" id="devtabs"></div><div class="devinfo" id="devinfo"></div></div>
+  </div>
+</div></section>
+
+<!-- SEGMENTS -->
+<section class="section wrap">
+  <div class="head rv"><div><span class="eyebrow">Industry pathways</span><h2>Enter through <em>your kind of restaurant.</em></h2></div><p>Segment pages let owners self-identify first, then see the device mix and workflows that fit. Hover to preview.</p></div>
+  <div class="bento">
+    <a class="seg s1 rv" href="#strategy"><img src="https://plumpos.com/assets/images/pages/fast-food-450-e88b37e1e.webp" alt="Fast food restaurant" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Fast Food</h3><p>Speed at the counter, kiosks for peak hours, KDS for the line.</p></div></a>
+    <a class="seg rv d1" href="#strategy"><img src="https://plumpos.com/assets/images/pages/coffee-shop-450-883107ca2.webp" alt="Coffee shop" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Coffee Shop</h3><p>Quick tap checkout and loyalty.</p></div></a>
+    <a class="seg rv d2" href="#strategy"><img src="https://plumpos.com/assets/images/pages/bakery-450-e0f792f9b.webp" alt="Bakery" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Bakery</h3><p>Pre-orders and inventory.</p></div></a>
+    <a class="seg s4 rv d1" href="#strategy"><img src="https://plumpos.com/assets/images/pages/full-service-450-752dbea53.webp" alt="Full service restaurant" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Full Service</h3><p>Tableside ordering with handhelds, coursing and split checks.</p></div></a>
+    <a class="seg s5 rv d2" href="#strategy"><img src="https://plumpos.com/assets/images/pages/bar-450-f0f9042af.webp" alt="Bar" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Bar</h3><p>Tabs, pre-auth and fast reorders.</p></div></a>
+    <a class="seg s6 rv d3" href="#strategy"><img src="https://plumpos.com/assets/images/pages/pizzeria-450-b95acbb11.webp" alt="Pizzeria" loading="lazy"><span class="arrow">→</span><div class="in"><h3>Pizzeria</h3><p>Split toppings, delivery and online orders.</p></div></a>
+  </div>
+</section>
+
+<!-- IA -->
+<section class="section soft" id="strategy"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">04 / Information architecture</span><h2>Organise around <em>user intent.</em></h2></div><p>A five-stage journey: every page knows which stage it serves and what the next step is. Select a stage.</p></div>
+  <div class="journey rv" id="journey"></div>
+  <div class="jdetail rv" id="jdetail"></div>
+  <div class="sitemap rv">
+    <div><b>Solutions</b>By restaurant need</div><div><b>Products</b>POS · Kiosk · Handheld</div><div><b>Industries</b>QSR · Full service · Café</div><div><b>Resources</b>Guides · Case studies</div><div><b>Marketplace</b>Connected apps</div><div><b>Company</b>About · Support</div>
+  </div>
+</div></section>
+
+<!-- DESIGN -->
+<section class="section wrap" id="design">
+  <div class="head rv"><div><span class="eyebrow">05 / Visual direction</span><h2>A confident, <em>product-led</em> language.</h2></div><p>Built on Plum's own system: signature plum, a violet-to-plum gradient, fresh green for success — with DM Serif Display headlines and Inter for interface text.</p></div>
+  <div class="ds">
+    <div class="card c-pal rv"><span class="label">Colour · click to copy</span>
+      <div class="palette">
+        <button class="sw" data-hex="#92278F"><i style="background:#92278F"></i><div><b>Plum</b>#92278F · Brand</div></button>
+        <button class="sw" data-hex="#6B35B8 → #9C2C9B"><i style="background:linear-gradient(90deg,#6B35B8,#9C2C9B)"></i><div><b>Plum gradient</b>#6B35B8 → #9C2C9B</div></button>
+        <button class="sw" data-hex="#8CC541"><i style="background:#8CC541"></i><div><b>Leaf green</b>#8CC541 · Success</div></button>
+        <button class="sw" data-hex="#010002"><i style="background:#010002"></i><div><b>Ink</b>#010002 · Headlines</div></button>
+        <button class="sw" data-hex="#EFDEEF"><i style="background:#EFDEEF"></i><div><b>Lavender</b>#EFDEEF · Tint</div></button>
+        <button class="sw" data-hex="#F4F2F1"><i style="background:#F4F2F1"></i><div><b>Warm grey</b>#F4F2F1 · Surface</div></button>
+        <button class="sw" data-hex="#6C6872"><i style="background:#6C6872"></i><div><b>Stone</b>#6C6872 · Body</div></button>
+        <button class="sw" data-hex="#FFFFFF"><i style="background:#fff;border-bottom:1px solid var(--line)"></i><div><b>White</b>#FFFFFF · Canvas</div></button>
+      </div>
+    </div>
+    <div class="card c-type rv d1"><span class="label">Typography</span>
+      <div class="aa">Aa<em>a</em></div>
+      <div style="margin-top:18px"><div class="trow"><span style="font-family:var(--serif);font-size:1.1rem">DM Serif Display</span><span>Headlines · italic accents</span></div><div class="trow"><b>Inter</b><span>Body &amp; UI · 400–700</span></div><div class="trow"><span style="font-family:Anton;letter-spacing:.04em">ANTON</span><span>Oversized product words</span></div></div>
+    </div>
+    <div class="card c-ui rv"><span class="label">Core components</span>
+      <div class="uikit">
+        <a class="btn" href="#contact">Speak with Our Expert <span class="arr">→</span></a>
+        <a class="btn lime" href="#contact">Schedule a Demo</a>
+        <span class="pill p">POS Terminal</span><span class="pill g">● Paid</span><span class="pill d">TOGO</span>
+        <div class="menuitem"><div><b>Hot Honey Pepper</b><small>Specialty pizza</small></div><em>$11.99</em></div>
+        <div class="qty"><span>−</span><span>2</span><span>+</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section lavbg"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">Proof that converts</span><h2>Bring customer stories <em>forward.</em></h2></div><p>Plum already has strong video case studies. The concept surfaces them on product and industry pages — right where doubt appears.</p></div>
+  <div class="proof">
+    <article class="case rv"><div class="im"><img src="https://plumpos.com/assets/images/pages/mooyah-thumb-799-5b3e79bf2.webp" alt="MOOYAH case study video still" loading="lazy"><span class="play">▶</span></div><div class="body"><img src="https://plumpos.com/assets/images/pages/mooyah-120-bf3a78f06.webp" alt="MOOYAH logo"><div><b>MOOYAH</b><span>Burger chain · Case study video</span></div></div></article>
+    <article class="case rv d1"><div class="im"><img src="https://plumpos.com/assets/images/pages/famous-daves-th-799-767472cba.webp" alt="Famous Dave's case study video still" loading="lazy"><span class="play">▶</span></div><div class="body"><img src="https://plumpos.com/assets/images/pages/famous-daves-logo-120-829f6afcc.webp" alt="Famous Dave's logo"><div><b>Famous Dave's</b><span>Full service BBQ</span></div></div></article>
+    <article class="case rv d2"><div class="im"><img src="https://plumpos.com/assets/images/pages/cicis_casestudy-thumb-564-870eb782f.webp" alt="Cicis case study still" loading="lazy"><span class="play">▶</span></div><div class="body"><img src="https://plumpos.com/assets/images/pages/cicispizza-120-335bd4dbd.webp" alt="Cicis logo"><div><b>Cicis Pizza</b><span>Pizza buffet</span></div></div></article>
+  </div>
+</div></section>
+
+<!-- PROCESS -->
+<section class="section wrap">
+  <div class="head rv"><div><span class="eyebrow">06 / Design process</span><h2>From understanding <em>to iteration.</em></h2></div><p>A practical workflow for taking this concept from early hypotheses to a tested, developer-ready experience.</p></div>
+  <div class="process">
+    <div class="step rv"><span class="k">01</span><h3>Discover</h3><p>Audit the current experience, review competitors and understand owner needs.</p></div>
+    <div class="step rv d1"><span class="k">02</span><h3>Define</h3><p>Map journeys, prioritise content and set the information architecture.</p></div>
+    <div class="step rv d2"><span class="k">03</span><h3>Design</h3><p>Wireframes, a reusable design system and responsive high-fidelity UI.</p></div>
+    <div class="step rv d3"><span class="k">04</span><h3>Validate</h3><p>Prototype key flows, test with users and refine friction points.</p></div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section soft" id="outcomes"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">07 / Measuring success</span><h2>Define outcomes <em>before claiming impact.</em></h2></div><p>Proposed success measures. No performance uplift is claimed — this concept has not been deployed or tested.</p></div>
+  <div class="metrics">
+    <div class="metric rv"><b>Demo conversion</b><p>Share of qualified visitors who complete the “Speak with Our Expert” request.</p><div class="how">Measure: form starts vs. completions</div></div>
+    <div class="metric rv d1"><b>Product discovery</b><p>How quickly visitors find a relevant device or industry solution.</p><div class="how">Measure: time to product page, first-click success</div></div>
+    <div class="metric rv d2"><b>Task completion</b><p>Whether users can complete key journeys on desktop and mobile.</p><div class="how">Measure: success rate, confidence score</div></div>
+  </div>
+  <p class="disclaimer">Suggested validation: moderated usability sessions with 5–8 representative participants, comparing task success, time-on-task and qualitative feedback. Add real findings after testing.</p>
+</div></section>
+
+<!-- CLOSING -->
+<section class="wrap" id="contact" style="padding:100px 0 40px">
+  <div class="closing rv">
+    <div class="txt"><span class="eyebrow">Let's work together</span><h2 style="margin-top:16px">Good design makes complex things feel <em>effortless.</em></h2><p>I'm Ashish, a UI/UX designer interested in building thoughtful, useful digital experiences. Let's connect and create something meaningful.</p></div>
+    <div class="ph"><img src="https://plumpos.com/assets/images/pages/plum_happiest_user-1200-3a30345c5.webp" alt="Happy guest dining at a restaurant" loading="lazy"></div>
+  </div>
+</section>
+</main>
+<footer class="wrap footer"><div>© 2026 Ashish · UI/UX Design Portfolio</div><span>Independent concept study · Plum POS</span></footer>
+
+<script>
+const P="https://plumpos.com/assets/images/pages/";
+/* personas */
+const personas=[
+ {k:"Restaurant owner",tag:"Primary audience",img:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80",q:"“I want lower card fees and a system my staff can learn in a day.”",needs:["Clear pricing & rates","Easy onboarding","Reliable payments"],pains:["Hidden fees","Feature jargon","Long sales cycles"]},
+ {k:"Operations manager",tag:"Key decision maker",img:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=80",q:"“During the rush, every second at the counter and in the kitchen counts.”",needs:["Faster ordering","KDS & kiosk flows","Multi-location view"],pains:["Lines at peak","Order errors","Disconnected tools"]},
+ {k:"Technology lead",tag:"Influencer",img:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",q:"“Does it integrate with what we already run — and will it scale?”",needs:["Marketplace & integrations","Hardware specs","Security info"],pains:["Integration risk","Vendor lock-in","Scattered docs"]},
+ {k:"The guest",tag:"End experience",img:P+"plum_happiest_user2-1200-4c29f53f0.webp",q:"“Let me order my way — at the table, at a kiosk, or at the counter.”",needs:["Self-ordering","Fast checkout","Accurate orders"],pains:["Waiting in line","Wrong orders","Slow payments"]}];
+const pt=document.getElementById("ptabs"),pc=document.getElementById("persona");
+pt.innerHTML=personas.map((p,i)=>`<button class="ptab" data-i="${i}"><img src="${p.img}" alt="">${p.k}</button>`).join("");
+function showP(i){pt.querySelectorAll(".ptab").forEach((b,j)=>b.classList.toggle("on",i==j));const p=personas[i];
+pc.innerHTML=`<div class="pic"><img src="${p.img}" alt="Representative image for ${p.k}"><span>${p.tag}</span></div><div class="pbody fade"><h3>${p.k}</h3><p class="pq">${p.q}</p><div class="pcols"><div><h4>Needs</h4><ul>${p.needs.map(x=>`<li>${x}</li>`).join("")}</ul></div><div class="pain"><h4>Pain points</h4><ul>${p.pains.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>`}
+pt.addEventListener("click",e=>{const b=e.target.closest(".ptab");if(b)showP(+b.dataset.i)});showP(0);
+
+/* device explorer */
+const H=P+"home_slider/";
+const devs=[
+ {w:"POS",n:"POS Terminal",s:"Busy counters, faster checkouts",img:H+"POS-terminal-screen-showing-dashboard-and-order-management-799-c33f3949c.webp",d:"The heart of front-of-house: ordering, payments and modifiers on one clear screen.",c:["Order management","Split checks","Payments","Reporting"]},
+ {w:"HANDHELD",n:"POS Handheld",s:"Serve without leaving the table",img:H+"Handheld-restaurant-POS-system-799-1cdb44857.webp",d:"Take orders and payments tableside — fewer trips, faster turns.",c:["Tableside ordering","Pay at table","Built-in printer"]},
+ {w:"KIOSK",n:"Self-Order Kiosk",s:"Keep lines moving",img:H+"Restaurant-self-service-kiosk-799-8881f3859.webp",d:"Guests order and pay on their own, with upsells built into the flow.",c:["Self-ordering","Upsell prompts","Peak-hour relief"]},
+ {w:"SIGNAGE",n:"Digital Signage",s:"Menus that update in real time",img:H+"Digital-signage-display-connected-to-restaurant-POS-system-for-real-time-menu-and-orders-799-40f30a46d.webp",d:"Menu boards connected to the POS so prices and promos stay in sync.",c:["Live menus","Promotions","Order status"]}];
+function fitWord(){const w=word.parentElement.clientWidth;word.style.fontSize=Math.min(240,w*.92/(word.textContent.length*.46))+"px"}addEventListener("resize",()=>fitWord());
+const dt=document.getElementById("devtabs"),di=document.getElementById("devinfo"),img=document.getElementById("devimg"),word=document.getElementById("devword");
+devs.forEach(d=>{const i=new Image();i.src=d.img});
+dt.innerHTML=devs.map((d,i)=>`<button class="devtab" data-i="${i}"><span class="k">0${i+1}</span><span><b>${d.n}</b><small>${d.s}</small></span><span class="bar"></span></button>`).join("");
+let cur=0,timer;
+function showDev(i,user){cur=i;dt.querySelectorAll(".devtab").forEach((b,j)=>{b.classList.remove("on");if(i==j){void b.offsetWidth;b.classList.add("on")}});const d=devs[i];
+img.classList.add("out");setTimeout(()=>{img.src=d.img;img.alt=d.n;word.textContent=d.w;fitWord();img.classList.remove("out")},250);
+di.innerHTML=`<div class="fade"><h3>${d.n}</h3><p>${d.d}</p><div class="chips">${d.c.map(x=>`<span>${x}</span>`).join("")}</div></div>`;
+clearInterval(timer);if(!user)timer=setInterval(()=>showDev((cur+1)%devs.length),6000)}
+dt.addEventListener("click",e=>{const b=e.target.closest(".devtab");if(b){showDev(+b.dataset.i,true);dt.querySelectorAll(".bar").forEach(x=>x.style.display="none")}});
+showDev(0);fitWord();
+
+/* journey */
+const jr=[
+ {n:"Arrive",s:"Homepage",h:"Arrive with a need",p:"Lead with outcomes — lower rates, faster ordering, stronger margins — then route by restaurant type.",l:["Value proposition hero","Industry selector","Partner logo proof"]},
+ {n:"Identify",s:"Industry pages",h:"See yourself in it",p:"Owners self-identify by segment and see the device mix that fits their service style.",l:["Segment hero & pain points","Recommended device bundle","Segment case study"]},
+ {n:"Explore",s:"Product pages",h:"Understand the product",p:"Benefit-led product pages with one device in focus, real UI and what it connects to.",l:["Device in context","Key workflows","Connected ecosystem"]},
+ {n:"Trust",s:"Proof & pricing",h:"Remove doubt",p:"Case study videos, transparent pricing and FAQs placed exactly where hesitation appears.",l:["Video case studies","Pricing preview","FAQ accordion"]},
+ {n:"Convert",s:"Speak with expert",h:"Low-effort next step",p:"A short, reassuring demo form with clear expectations of what happens next.",l:["3-field form","Calendar slot picker","Confirmation & prep tips"]}];
+const jEl=document.getElementById("journey"),jd=document.getElementById("jdetail");
+jEl.innerHTML=jr.map((j,i)=>`<button class="jstep" data-i="${i}"><small>0${i+1}</small><b>${j.n}</b><span>${j.s}</span></button>`).join("");
+function showJ(i){jEl.querySelectorAll(".jstep").forEach((b,k)=>b.classList.toggle("on",i==k));const j=jr[i];
+jd.innerHTML=`<div class="fade"><span class="eyebrow">Stage 0${i+1} · ${j.s}</span><h3 style="margin-top:12px">${j.h}</h3><p>${j.p}</p></div><ul class="fade">${j.l.map((x,k)=>`<li><i>${k+1}</i>${x}</li>`).join("")}</ul>`}
+jEl.addEventListener("click",e=>{const b=e.target.closest(".jstep");if(b)showJ(+b.dataset.i)});showJ(0);
+
+/* swatches */
+document.querySelectorAll(".sw").forEach(s=>s.onclick=()=>{try{navigator.clipboard.writeText(s.dataset.hex)}catch(e){}s.classList.add("copied");setTimeout(()=>s.classList.remove("copied"),1200)});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* nav + progress + hero parallax */
+const nav=document.getElementById("nav"),bar=document.getElementById("progress"),secs=[...document.querySelectorAll("section[id]")],bg=document.querySelector(".stage img.bg");
+addEventListener("scroll",()=>{const y=scrollY;bar.style.width=(y/(document.body.scrollHeight-innerHeight))*100+"%";nav.classList.toggle("scrolled",y>10);
+if(y<900)bg.style.transform=`scale(1.04) translateY(${y*.06}px)`;
+let c="";secs.forEach(s=>{if(y>=s.offsetTop-200)c=s.id});document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+c))},{passive:true});
+</script>
+</body>
+</html>
